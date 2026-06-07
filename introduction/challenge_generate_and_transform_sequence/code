@@ -1,0 +1,28 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <random>
+    
+int square(int x) { return x * x; }
+
+std::vector<int> generateSequence(int n){
+    std::mt19937 rng(std::random_device{}()); // engine + seed
+    std::uniform_int_distribution<int> dist(1, 100); // range 1-100
+    
+    std::vector<int> vec(n);
+    std::generate(vec.begin(),vec.end(),[&](){ return dist(rng);});
+
+    return vec;
+};
+std::vector<int> squareElements(const std::vector<int>& input){
+    std::vector<int> result(input.size());
+    std::transform(input.begin(),input.end(),result.begin(), square);
+    return result;
+}
+
+int main()
+{
+    std::vector<int> original = generateSequence(10);
+    std::vector<int> squared = squareElements(original);
+    return 0;
+}
